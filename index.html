@@ -507,18 +507,18 @@
   }
   /* ===== 서비스 장 옆 넘김: 1화면 서비스(.svc), 2화면 제품 컨셉(.cpt, Figma 04 본문-2).
      끌기·트랙패드 옆 밀기·←→ 키·아래 버튼으로 넘긴다. 세로 스크롤은 그대로 장 넘김 ===== */
-  .sw { position: relative; margin: 0 calc(var(--s-3) * -1); overflow-x: clip; touch-action: pan-y; }
-  .sw .svc { margin: 0; }
+  .swc { position: relative; margin: 0 calc(var(--s-3) * -1); overflow-x: clip; touch-action: pan-y; }
+  .swc .svc { margin: 0; }
   .sw-track { display: flex; align-items: flex-start; will-change: transform; }
   .sw-pane { flex: 0 0 100%; min-width: 0; }
   .sw-pane.sw-fold { max-height: 0; overflow: hidden; }
-  .sw.drag { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+  .swc.drag { cursor: grabbing; user-select: none; -webkit-user-select: none; }
   /* 넘김 버튼: 넓은 화면은 장 맨 아래 가운데에 고정, 좁은 화면은 장 안 스크롤을 따라 화면 아래에 붙어 다닌다 */
   .sw-nav { z-index: 2; width: max-content; display: flex; align-items: center; gap: 12px; padding: 4px;
     border-radius: 999px; background: rgb(11 11 11 / .6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
     font-size: var(--t-14); color: var(--text-muted); font-variant-numeric: tabular-nums; }
   @media (min-width: 861px) {
-    html.deck .sw { min-height: 100%; }
+    html.deck .swc { min-height: 100%; }
     .sw-nav { position: absolute; left: 50%; bottom: 0; translate: -50% 0; }
   }
   @media (max-width: 860px) {
@@ -592,7 +592,7 @@
 <section class="pg" style="--k:1" aria-labelledby="structure">
   <a class="pg-head" id="structure" href="#structure" data-go="2"><span class="pg-head-in"><span class="n">SERVICE</span><span class="t">Daily Idea Through A Cigarette</span><span class="s">02</span></span></a>
   <div class="pg-bg" aria-hidden="true" data-bg="5RQyZZytm-Y AKwIfvz_DFQ aX9KlIQlrVE Sgkrvz6T8Yc SskIhXN5p5Q"></div>
-  <div class="pg-body"><div class="sw" role="region" aria-roledescription="carousel" aria-label="서비스와 컨셉, 옆으로 넘겨 보기">
+  <div class="pg-body"><div class="swc" role="region" aria-roledescription="carousel" aria-label="서비스와 컨셉, 옆으로 넘겨 보기">
     <div class="sw-track">
     <div class="sw-pane" aria-label="1 / 2 서비스">
     <div class="svc">
@@ -973,7 +973,7 @@
 /* 서비스 장 옆 넘김(1 서비스 ↔ 2 컨셉). pos 0~1, 끝에서는 살짝만 밀리고 돌아온다.
    사진 넘김(.svc-car)과 360도 보기 안에서 시작한 끌기·밀기는 그쪽에 맡긴다 */
 (function () {
-  var sw = document.querySelector('.sw'); if (!sw) return;
+  var sw = document.querySelector('.swc'); if (!sw) return;
   var tr = sw.querySelector('.sw-track'), panes = [].slice.call(sw.querySelectorAll('.sw-pane')), n = panes.length;
   var gos = [].slice.call(sw.querySelectorAll('.sw-go')), num = sw.querySelector('.sw-n b');
   var root = document.documentElement, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
